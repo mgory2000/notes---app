@@ -11,7 +11,12 @@
   </form>
   <ul>
     {% for note in notes %}
-      <li>{{ note }}</li>
+    <li>
+  {{ note["text"] }}
+  <form method="post" action="/delete/{{ note['id'] }}" style="display:inline">
+    <button type="submit">Delete</button>
+  </form>
+</li>
     {% endfor %}
   </ul>
 </body>

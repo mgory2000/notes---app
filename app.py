@@ -31,6 +31,13 @@ def home():
     conn.close()
     return render_template("index.html", notes=notes)
 
+@app.route("/delete/<int:note_id>", methods=["POST"])
+def delete(note_id):
+    conn = get_db()
+    conn.execute("DELETE FROM notes WHERE id = ?", (note_id,))
+    conn.commit()
+    conn.close()
+    return redirect("/")
 init_db()
 
 if __name__ == "__main__":
