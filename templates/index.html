@@ -9,15 +9,31 @@
     <input type="text" name="text" placeholder="New note" required>
     <button type="submit">Add</button>
   </form>
-  <ul>
+
+  <input type="text" id="search" placeholder="Search notes">
+
+  <ul id="notes">
     {% for note in notes %}
-    <li>
-  {{ note["text"] }}
-  <form method="post" action="/delete/{{ note['id'] }}" style="display:inline">
-    <button type="submit">Delete</button>
-  </form>
-</li>
+      <li>
+        {{ note["text"] }}
+        <form method="post" action="/delete/{{ note['id'] }}" style="display:inline">
+          <button type="submit">Delete</button>
+        </form>
+      </li>
     {% endfor %}
   </ul>
+
+  <script>
+    const search = document.getElementById("search");
+    const items = document.querySelectorAll("#notes li");
+
+    search.addEventListener("input", function () {
+      const term = search.value.toLowerCase();
+      items.forEach(function (item) {
+        const match = item.textContent.toLowerCase().includes(term);
+        item.style.display = match ? "" : "none";
+      });
+    });
+  </script>
 </body>
 </html>

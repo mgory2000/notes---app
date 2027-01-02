@@ -17,9 +17,9 @@ Then open httpÑ--localhostÑ5000
 ##What I'm learning
 Building a fullstack application from my phone, one stage at a time.
 I'm using a bluetooth keyboard in order to expedite the process.
--[]NotesList
--[]SQLite storage
--[]Edit and delete
+-[x]NotesList
+-[x]SQLite storage
+-[x]Edit and delete
 -[]Live Search
 -[]Deploy
 
